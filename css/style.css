@@ -40,8 +40,7 @@ a {
 img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 /* ─── NAVBAR ─── */
@@ -138,7 +137,7 @@ img {
   padding-top: var(--nav-height);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 16px;
 }
 
 /* ─── PROJECT CARD ─── */
@@ -163,7 +162,7 @@ img {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--gap);
-  height: 340px;
+  align-items: start;
 }
 
 .still {
@@ -309,7 +308,6 @@ img {
 }
 
 .project-detail__gallery .gallery-item {
-  aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: var(--color-surface);
 }
@@ -387,6 +385,11 @@ img {
   margin-bottom: 8px;
 }
 
+.contact-social-row {
+  display: flex;
+  gap: 16px;
+}
+
 .contact-link {
   font-size: 12px;
   font-weight: 300;
@@ -402,11 +405,6 @@ img {
 }
 
 /* ─── RESPONSIVE ─── */
-@media (max-width: 900px) {
-  .project-stills {
-    height: 220px;
-  }
-}
 
 @media (max-width: 900px) {
   .contact-top {
@@ -456,7 +454,6 @@ img {
   }
 
   .project-stills {
-    height: 160px;
     gap: 2px;
   }
 
