@@ -8,16 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // ─── Navbar scroll effect ───
-  const navbar = document.querySelector('.navbar');
-  if (navbar) {
-    const onScroll = () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 20);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
   // ─── Mobile burger menu ───
   const burger = document.querySelector('.nav-burger');
   const navLinks = document.querySelector('.nav-links');

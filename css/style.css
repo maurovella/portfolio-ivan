@@ -57,12 +57,6 @@ img {
   justify-content: space-between;
   padding: 0 40px;
   background-color: transparent;
-  transition: background-color var(--transition);
-}
-
-.navbar.scrolled {
-  background-color: rgba(10, 10, 10, 0.95);
-  backdrop-filter: blur(10px);
 }
 
 .nav-logo {
@@ -133,6 +127,7 @@ img {
   padding-top: var(--nav-height);
   display: flex;
   flex-direction: column;
+  gap: 3px;
 }
 
 /* ─── PROJECT CARD ─── */
