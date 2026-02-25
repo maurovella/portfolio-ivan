@@ -64,6 +64,17 @@ img {
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.nav-tagline {
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .nav-links {
@@ -316,28 +327,74 @@ img {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  padding: 40px;
-  text-align: center;
+  padding: calc(var(--nav-height) + 60px) 40px 80px;
+  gap: 60px;
 }
 
-.contact-section h1 {
-  font-size: clamp(20px, 3vw, 36px);
+/* Bio (left) + Photo (right) */
+.contact-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-bio p {
+  font-size: 14px;
   font-weight: 300;
-  letter-spacing: 0.2em;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-photo {
+  width: 70%;
+  margin-left: auto;
+}
+
+.contact-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Contact details row */
+.contact-bottom {
+  display: flex;
+  gap: 80px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.contact-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-group-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
-  margin-bottom: 40px;
+  color: var(--color-muted);
+  margin-bottom: 8px;
 }
 
 .contact-link {
-  font-size: 14px;
-  letter-spacing: 0.2em;
-  color: var(--color-muted);
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.6);
   transition: color var(--transition);
   display: block;
-  margin: 10px 0;
+  padding: 3px 0;
 }
 
 .contact-link:hover {
@@ -348,6 +405,23 @@ img {
 @media (max-width: 900px) {
   .project-stills {
     height: 220px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-top {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-photo {
+    width: 50%;
+    margin-left: 0;
+  }
+
+  .contact-bottom {
+    flex-wrap: wrap;
+    gap: 40px;
   }
 }
 

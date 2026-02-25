@@ -185,9 +185,9 @@ const PROJECTS = {
     year:          '',
     vimeoId:       '',
     stills: [
-      '../assets/images/STILLS COMMERCIALS/AY NOT DEAD /default_1.1.12.TIFF',
-      '../assets/images/STILLS COMMERCIALS/AY NOT DEAD /default_1.1.21.TIFF',
-      '../assets/images/STILLS COMMERCIALS/AY NOT DEAD /default_1.1.28.TIFF',
+      '../assets/images/STILLS COMMERCIALS/AY NOT DEAD /default_1.1.12.jpg',
+      '../assets/images/STILLS COMMERCIALS/AY NOT DEAD /default_1.1.21.jpg',
+      '../assets/images/STILLS COMMERCIALS/AY NOT DEAD /default_1.1.28.jpg',
     ],
   },
 
@@ -309,7 +309,7 @@ const PROJECTS = {
     stills: [
       '../assets/images/STILLS NARRATIVES/La biblioteca /jornada.01._1.12.1.PNG',
       '../assets/images/STILLS NARRATIVES/La biblioteca /jornada.01._1.13.2.PNG',
-      '../assets/images/STILLS NARRATIVES/La biblioteca /jornada.01._1.27.2.PNG',
+      '../assets/images/STILLS NARRATIVES/La biblioteca /jornada.03._1.27.2.PNG',
     ],
   },
 

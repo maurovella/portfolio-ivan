@@ -51,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
       item.addEventListener('click', (e) => {
         e.preventDefault();
         applyFilter(item.dataset.filter);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
