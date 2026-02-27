@@ -1,17 +1,24 @@
 /* ─────────────────────────────────────────
    project.js — renderiza project.html con
-   los datos de projects-data.js según ?id=
+   datos de la API según ?id=
    ───────────────────────────────────────── */
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
 
   const id = new URLSearchParams(window.location.search).get('id');
-  const data = PROJECTS[id];
 
-  if (!data) {
-    document.title = 'Proyecto no encontrado — Ivan Julia';
-    document.querySelector('.project-detail').innerHTML =
-      '<p style="padding:40px;color:#888">Proyecto no encontrado.</p>';
+  if (!id) {
+    showNotFound();
+    return;
+  }
+
+  let data;
+  try {
+    const res = await fetch('/api/projects/' + id);
+    if (!res.ok) throw new Error('Not found');
+    data = await res.json();
+  } catch {
+    showNotFound();
     return;
   }
 
@@ -24,10 +31,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Meta (director, productora, dop, año) ──
   const metaFields = [
-    { label: 'Director',    value: data.director },
-    { label: 'Producción',  value: data.producer },
-    { label: 'DOP',         value: data.dop },
-    { label: 'Año',         value: data.year },
+    { label: 'Director',   value: data.director },
+    { label: 'Producción', value: data.producer },
+    { label: 'DOP',        value: data.dop },
+    { label: 'Año',        value: data.year },
   ].filter(f => f.value);
 
   const metaEl = document.getElementById('pd-meta');
@@ -55,12 +62,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Gallery de stills ──
   const galleryEl = document.getElementById('pd-gallery');
-  data.stills.forEach((src, i) => {
+  (data.stills || []).forEach((src, i) => {
     galleryEl.insertAdjacentHTML('beforeend', `
       <div class="gallery-item">
-        <img src="${src}" alt="${data.title} — still ${i + 1}" />
+        <img src="/${src}" alt="${data.title} — still ${i + 1}" />
       </div>
     `);
   });
 
 });
+
+function showNotFound() {
+  document.title = 'Proyecto no encontrado — Ivan Julia';
+  const detail = document.querySelector('.project-detail');
+  if (detail) detail.innerHTML = '<p style="padding:40px;color:#888">Proyecto no encontrado.</p>';
+}

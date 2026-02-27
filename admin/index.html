@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Ivan Julia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ─── LOGIN VIEW ─── -->
+  <div class="login-view" id="login-view">
+    <div class="login-box">
+      <h1 class="login-logo">IVAN JULIA</h1>
+      <p class="login-subtitle">Admin</p>
+      <form class="login-form" id="login-form">
+        <input
+          type="password"
+          id="password-input"
+          class="login-input"
+          placeholder="Contraseña"
+          autocomplete="current-password"
+        />
+        <button type="submit" class="login-btn">Entrar</button>
+        <p class="login-error" id="login-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ─── DASHBOARD VIEW ─── -->
+  <div class="dashboard-view hidden" id="dashboard-view">
+
+    <header class="dash-header">
+      <span class="dash-logo">IVAN JULIA <span class="dash-tag">Admin</span></span>
+      <div class="dash-actions">
+        <button class="btn btn-primary" id="btn-new">+ Nuevo</button>
+        <button class="btn btn-ghost" id="btn-logout">Salir</button>
+      </div>
+    </header>
+
+    <div class="dash-body">
+
+      <!-- Left: project list -->
+      <aside class="dash-list-col">
+        <p class="dash-hint">Arrastrá para reordenar</p>
+        <ul class="project-list" id="project-list"></ul>
+      </aside>
+
+      <!-- Right: form panel -->
+      <section class="dash-form-col" id="dash-form-col">
+        <div class="form-placeholder" id="form-placeholder">
+          <p>Seleccioná un proyecto para editar<br>o creá uno nuevo.</p>
+        </div>
+
+        <form class="project-form hidden" id="project-form" autocomplete="off">
+          <h2 class="form-title" id="form-title">Nuevo proyecto</h2>
+
+          <div class="form-row">
+            <label>Slug (ID)</label>
+            <input type="text" id="f-id" name="id" placeholder="mi-proyecto" required />
+            <small>Solo letras, números y guiones. No se puede cambiar después.</small>
+          </div>
+          <div class="form-row">
+            <label>Título</label>
+            <input type="text" id="f-title" name="title" placeholder="Título del proyecto" required />
+          </div>
+          <div class="form-row">
+            <label>Categoría</label>
+            <select id="f-category" name="category">
+              <option value="music-videos">Music Video</option>
+              <option value="commercials">Commercial</option>
+              <option value="narrative">Narrative</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Director</label>
+            <input type="text" id="f-director" name="director" placeholder="Nombre del director" />
+          </div>
+          <div class="form-row">
+            <label>Productora</label>
+            <input type="text" id="f-producer" name="producer" placeholder="Nombre de la productora" />
+          </div>
+          <div class="form-row">
+            <label>DOP</label>
+            <input type="text" id="f-dop" name="dop" placeholder="Director de fotografía" />
+          </div>
+          <div class="form-row">
+            <label>Año</label>
+            <input type="text" id="f-year" name="year" placeholder="2025" />
+          </div>
+          <div class="form-row">
+            <label>Vimeo ID</label>
+            <input type="text" id="f-vimeo" name="vimeoId" placeholder="123456789" />
+          </div>
+
+          <div class="form-stills">
+            <label>Stills (paths relativos a la raíz del sitio)</label>
+            <input type="text" id="f-still-0" class="still-input" placeholder="assets/images/..." />
+            <input type="text" id="f-still-1" class="still-input" placeholder="assets/images/..." />
+            <input type="text" id="f-still-2" class="still-input" placeholder="assets/images/..." />
+          </div>
+
+          <p class="form-error" id="form-error"></p>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button type="button" class="btn btn-ghost" id="btn-cancel">Cancelar</button>
+            <button type="button" class="btn btn-danger hidden" id="btn-delete">Borrar</button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
